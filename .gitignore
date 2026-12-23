@@ -33,8 +33,23 @@ logs/
 
 # ─── macOS Junk ───────────────────────────────────────────────
 .DS_Store
+**/.DS_Store
 .AppleDouble
 .LSOverride
+
+# ─── Local Docs / Scratch / Auxiliary Scripts ─────────────────
+Study_Materials/
+Thesis_Documentation/
+Auxiliary_Scripts/
+Third_Review_Commands/
+ui/
+*.pdf
+generate_pr_curve*.py
+pr_curve_thesis*
+precision_recall_curve.png
+review_demo.sh
+run_100_demo.sh
+package.json
 
 # ─── Node.js ──────────────────────────────────────────────────
 node_modules/
