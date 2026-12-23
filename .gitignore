@@ -15,10 +15,9 @@ venv/
 env/
 .venv/
 
-# ─── Model Weights (large binary files) ──────────────────────
-# Use Git LFS or download instructions in README instead
-weights/*.pt
-models/csrnet/*.pth
+# ─── Model Weights ────────────────────────────────────────────
+# weights/best.pt (6.2 MB) and models/csrnet/csrnet_model.pth (62 MB) are tracked
+# directly so the project runs out-of-the-box after cloning.
 yolov8n.pt
 
 # ─── Dataset Files ────────────────────────────────────────────

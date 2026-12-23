@@ -154,9 +154,35 @@ The framework is a **7-module asynchronous pipeline** running on a background th
 | **Case 02** | Dense Crowd (Density Mapping) | 210 people | 194 people | **92.3%** |
 | **Case 03** | Anomaly Detection (Panic/Risk) | Anomaly present | Detected | **1.2s latency** |
 
-### Precision-Recall Curve
+### Precision-Recall Curve & Dashboard Previews
 
 ![PR Curve](pr_curve_thesis.png)
+
+| Dense Crowd (CSRNet Heatmap) | 3×3 Grid Anomaly Detection |
+|---|---|
+| ![CSRNet Dashboard](Thesis_Documentation/graphs/Dashboard_3_Dense_CSRNet.png) | ![Anomaly Dashboard](Thesis_Documentation/graphs/Dashboard_4_Anomaly.png) |
+
+### Reproducible Local Evaluation (`python evaluate.py`)
+
+> **Note:** The benchmark table above lists the reference architecture metrics (YOLOv8-Small on CrowdHuman: 85.9% mAP@0.5; CSRNet on ShanghaiTech Part A/B). For out-of-the-box inference without external dataset downloads, this repository bundles `weights/best.pt` (COCO-pretrained YOLOv8n) and `models/csrnet/csrnet_model.pth`.
+
+Running `python evaluate.py` on the test videos produces:
+
+```text
+========================================================================
+HYBRID CROWD ANALYSIS FRAMEWORK — REPRODUCIBLE EVALUATION RUN
+========================================================================
+[INFO] CSRNet loaded from models/csrnet/csrnet_model.pth on cpu
+Device          : cpu
+CSRNet Ready    : True
+YOLO Weights    : weights/best.pt (exists=True)
+------------------------------------------------------------------------
+[36510-411342239.mp4] frames=25 | avg=771.4ms (1.30 FPS) | count=8..12 (avg 10.1) | CSRNet=56% | motion=2.99 | peak_risk=SAFE (0.0%)
+[6387-191695740.mp4] frames=25 | avg=767.9ms (1.30 FPS) | count=26..33 (avg 28.8) | CSRNet=100% | motion=1.99 | peak_risk=SAFE (0.0%)
+[test_case_3_anomaly.mp4] frames=25 | avg=751.1ms (1.33 FPS) | count=327..387 (avg 351.3) | CSRNet=100% | motion=0.85 | peak_risk=HIGH RISK (100.0%)
+========================================================================
+Evaluation complete.
+```
 
 ---
 
@@ -264,20 +290,14 @@ git clone https://github.com/rahulkarthick/rahul-final.git
 cd rahul-final
 ```
 
-### 2. Download Model Weights
+### 2. Model Weights (Included)
 
-Model weights are stored separately due to file size limits.
+Pre-trained weights are included directly in the repository so the full hybrid pipeline runs out of the box:
 
-| File | Size | Download |
+| File | Size | Purpose |
 |---|---|---|
-| `weights/best.pt` | ~6.3 MB | [GitHub Releases](https://github.com/rahulkarthick/rahul-final/releases) |
-| `models/csrnet/csrnet_model.pth` | ~62 MB | [GitHub Releases](https://github.com/rahulkarthick/rahul-final/releases) |
-
-Place them in the correct directories:
-```
-weights/best.pt
-models/csrnet/csrnet_model.pth
-```
+| `weights/best.pt` | ~6.2 MB | YOLOv8n person detector (COCO class 0) |
+| `models/csrnet/csrnet_model.pth` | ~62 MB | CSRNet VGG-16 dense crowd density estimator |
 
 ### 3. One-Click Setup & Run
 
